@@ -1,7 +1,7 @@
 ## Create React App with Vite
     - npx create-react-app my-app
     - install tailwind CSS
-    - install React-router-dom
+    - install react-router-dom (v6) for react-router (v7)
     
 
 ## Planing
