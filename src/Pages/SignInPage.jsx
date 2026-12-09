@@ -1,12 +1,39 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Header from "../components/Header";
+import checkValidation from "../utils/validation.js";
+import { FaRegEyeSlash } from "react-icons/fa6";
+import { FiEye } from "react-icons/fi";
 
 const SignInPage = () => {
+  const [passwordShow, setPasswordShow ] = useState(false);
   const [isSignInForm, setIsSignInForm] = useState(true);
+  const [error, setError] = useState({
+    email: null,
+    password: null,
+    name: null,
+  });
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
+  const fullNameRef = useRef(null);
+
+  const handlePasswordShow = () => {
+    setPasswordShow(!passwordShow);
+  }
 
   const chnageForm = () => {
     setIsSignInForm(!isSignInForm);
   };
+
+  const handleSignIn = () => {
+    
+   const ValidationError =  checkValidation(emailRef?.current.value, passwordRef?.current.value, fullNameRef?.current?.value);
+    console.log(ValidationError, "ValidationError");
+    
+   if(ValidationError.email || ValidationError.name || ValidationError.password){
+    setError(ValidationError);
+   }
+
+  }
 
   return (
     <>
@@ -25,42 +52,59 @@ const SignInPage = () => {
       </div>
 
       <div className="relative z-10 w-full text-white mt-12">
-        <form action="" className="bg-black/60 w-1/3 m-auto p-12 rounded ">
-          
+        <form action="" className="bg-black/60 w-1/3 m-auto p-12 rounded" onSubmit={(e)=>{e.preventDefault()}}>
           <h1 className="font-bold text-4xl">
             {isSignInForm ? "Sign In" : "Sign up"}
           </h1>
           <br />
-          
-          {isSignInForm && (
+
+          {!isSignInForm && (
+            <>
             <input
-              className="bg-white w-full h-10 rounded text-black mb-8"
+              ref={fullNameRef}
+              className="bg-gray-700 w-full h-10 rounded text-white mb-8 px-2"
               type="Full Name"
               placeholder="Shagun Sharma"
             />
+            <br />
+            {error.name && <p className="text-red-500">{error.name}</p>}
+          </>
           )}
-          
+
           <input
-            className="bg-white w-full h-10 rounded text-black"
+            ref={emailRef}
+            className="bg-gray-700 w-full h-10 rounded text-white px-2"
             type="email"
             placeholder="Email"
-          />{" "}
+          />
+          {error.email && <p className="text-red-500">{error.email}</p>}
           <br />
+
+          <div className="border-2 relative mt-8 rounded">
           
-          <input
-            className="bg-white w-full h-10 rounded my-8 text-black"
-            type="password"
+            <input
+            ref={passwordRef}
+            className="bg-gray-700 w-full h-10 rounded my-8 mt-0 mb-0 text-white px-2 required"
+            type={passwordShow ? "text" : "password"}
             name="password"
             id="password"
             placeholder="Password"
-          />{" "}
+          />
+
+          <button className="absolute top-1/2 -translate-y-1/2 right-2 cursor-pointer text-green-500" onClick={handlePasswordShow}>
+            {passwordShow ? <FiEye /> : <FaRegEyeSlash />}
+          </button>
+          
+          </div>
+
+          {error.password && <p className="text-red-500">{error.password}</p>}
           <br />
           
-          <button className="bg-red-600 w-full h-10 rounded my-2">
+          <button className="bg-red-600 w-full h-10 rounded my-2" onClick={handleSignIn}>
             Sign In
           </button>{" "}
-          <br />
 
+          <br />
           <p onClick={chnageForm} className="cursor-pointer">
             {isSignInForm ? (
               <>
@@ -71,7 +115,6 @@ const SignInPage = () => {
                 Already have a account? <b>Sign In</b>
               </>
             )}
-            
           </p>
         </form>
       </div>
