@@ -1,12 +1,12 @@
-const checkValidation = (email, password, fullName) => {
- 
+const checkValidation = (email, password, fullName, signinForm) => {
+
   let errors = {
     email: null,
     password: null,
     name: null
   }
-  
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   const passwordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
@@ -17,12 +17,12 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     errors.email = "Please enter a valid email address";
   }
 
-  if (!passwordRegex.test(password || "")) {
+  if (!signinForm && !passwordRegex.test(password || "")) {
     errors.password =
       "Password must contain 8 characters, uppercase, lowercase, number and special character";
   }
 
-  if (!fullNameRegex.test(fullName?.trim() || "")) {
+  if (!signinForm && !fullNameRegex.test(fullName?.trim() || "")) {
     errors.name = "Please enter a valid full name";
   }
 
